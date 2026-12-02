@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: grok-bot-whatsapp
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn whatsapp_bot:app --workers 1 --threads 8 --timeout 120
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BANCO
+        value: /var/data/bot.db
+      - key: PAUSA_HUMANO_HORAS
+        value: "4"
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: NUMEROS_IGNORADOS
+        sync: false
